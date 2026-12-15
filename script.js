@@ -1,11 +1,9 @@
 const root = document.documentElement;
 const modeToggle = document.querySelector("[data-mode-toggle]");
-const headerShell = document.querySelector(".header-shell");
 const reveals = document.querySelectorAll(".reveal");
 const counters = document.querySelectorAll("[data-count]");
 const storedMode = localStorage.getItem("portfolio-mode");
 const preferredMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-const mobileHeaderQuery = window.matchMedia("(max-width: 720px)");
 
 const applyMode = (mode) => {
     root.dataset.mode = mode;
@@ -21,34 +19,6 @@ const applyMode = (mode) => {
 };
 
 applyMode(storedMode || preferredMode);
-
-const updateHeaderOffset = () => {
-    if (!headerShell) {
-        return;
-    }
-
-    if (mobileHeaderQuery.matches) {
-        root.style.setProperty("--header-offset", "1rem");
-        return;
-    }
-
-    const headerHeight = Math.ceil(headerShell.getBoundingClientRect().height + 20);
-    root.style.setProperty("--header-offset", `${headerHeight}px`);
-};
-
-updateHeaderOffset();
-
-window.addEventListener("resize", updateHeaderOffset);
-mobileHeaderQuery.addEventListener("change", updateHeaderOffset);
-
-if ("ResizeObserver" in window && headerShell) {
-    const headerObserver = new ResizeObserver(() => updateHeaderOffset());
-    headerObserver.observe(headerShell);
-}
-
-if (document.fonts?.ready) {
-    document.fonts.ready.then(updateHeaderOffset);
-}
 
 if (modeToggle) {
     modeToggle.addEventListener("click", () => {
